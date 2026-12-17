@@ -388,6 +388,22 @@
   .causes span { color: var(--soft); font-size: 0.95rem; }
   .bigline { font-size: 1.15rem; color: var(--ice); max-width: 52ch; }
   @media (max-width: 860px) { .causes li { grid-template-columns: 1fr; gap: 0.3rem; } }
+
+  .tapcard-wrap { background: var(--deep); padding-top: 0; }
+  .tapcard { max-width: 40rem; margin: 0 auto; border: 1.5px solid rgba(31,182,255,0.5); border-radius: 22px; padding: clamp(1.5rem, 4vw, 2.2rem); background: linear-gradient(160deg, rgba(31,182,255,0.10), rgba(2,7,13,0.4)); box-shadow: 0 0 40px rgba(31,182,255,0.12); }
+  .tapcard h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); margin-bottom: 0.4rem; }
+  .tapcard > p { font-size: 0.92rem; margin-bottom: 1.2rem; }
+  .taps { list-style: none; margin: 0; padding: 0; }
+  .taps li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: center; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .taps .how { display: flex; gap: 0.3rem; align-items: center; font-weight: 600; color: var(--ice); font-size: 0.9rem; }
+  .taps .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); flex: none; }
+  .taps .bar { height: 0.7rem; border-radius: 999px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); flex: none; }
+  .taps .what { color: var(--ice); }
+  .taps .what small { display: block; color: var(--soft); font-size: 0.82rem; }
+  .taps li.sos .dot, .taps li.sos .bar { background: #ff6b6b; box-shadow: 0 0 8px #ff6b6b; }
+  .taps li.sos .what { color: #ff8f8f; }
+  .tapcard .note { margin-top: 1rem; }
+  @media (max-width: 560px) { .taps li { grid-template-columns: 5.6rem 1fr; gap: 0.8rem; } }
 </style>
 </head>
 <body>
@@ -543,6 +559,25 @@
           <span class="pod p8" style="left:92.29%;top:12.8%"><i></i><i></i></span>
         </div>
         <div class="vest-labels"><span>Front</span><span>Back</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tapcard-wrap" id="tap" aria-labelledby="tap-h">
+    <div class="wrap">
+      <div class="tapcard">
+        <p class="tagline" style="margin-bottom:0.6rem">One pod. One language.</p>
+        <h2 id="tap-h">Tap the <span class="cyan">AquaSync pod</span></h2>
+        <p>Everything you send starts at the pod on the front of your vest. Tap it or hold it, even with gloves on.</p>
+        <ul class="taps">
+          <li><span class="how"><i class="dot"></i></span><span class="what">Check my air<small>Your vest pulses your air level back to you. Only you feel it.</small></span></li>
+          <li><span class="how"><i class="dot"></i><i class="dot"></i></span><span class="what">OK? / OK<small>Ask your buddy, or answer them.</small></span></li>
+          <li><span class="how"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="what">Look at me<small>Your buddy feels it on the side you&rsquo;re on.</small></span></li>
+          <li><span class="how"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="what">Let&rsquo;s go up<small>A rising pulse on your buddy&rsquo;s vest.</small></span></li>
+          <li><span class="how"><i class="bar" style="width:2.6rem"></i>&nbsp;2s</span><span class="what">Come to me<small>A sweep toward you, repeating.</small></span></li>
+          <li class="sos"><span class="how"><i class="bar" style="width:5rem"></i>&nbsp;5s</span><span class="what">Emergency<small>Every point on your buddy&rsquo;s vest, nonstop, until they respond.</small></span></li>
+        </ul>
+        <p class="note">Planned features, to be tested with divers. Air checks need the optional tank pod. <a href="/language">See every signal</a></p>
       </div>
     </div>
   </section>
