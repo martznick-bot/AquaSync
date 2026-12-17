@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AquaSync Language | AquaSync</title>
+<meta name="description" content="Hand signals, but felt. The AquaSync haptic language: what the vest tells you, and how dive buddies talk to each other underwater through touch.">
+<meta name="theme-color" content="#02070D">
+<link rel="icon" type="image/png" href="/app/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #02070D; --navy: #041426; --deep: #072340; --cyan: #1FB6FF;
+    --ice: #E8F5FF; --soft: rgba(232, 245, 255, 0.74); --line: rgba(232, 245, 255, 0.14);
+    --display: "Michroma", "Eurostile", "Arial Black", sans-serif;
+    --body: "Sora", "Segoe UI", system-ui, sans-serif;
+    --wrap: 72rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--ice); font-family: var(--body); font-weight: 300; font-size: 1.0625rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+  p { margin: 0 0 1em; max-width: 60ch; color: var(--soft); }
+  h1, h2, h3, .wordmark, .tagline { font-family: var(--display); font-weight: 400; text-transform: uppercase; margin: 0; }
+  h1 { font-size: clamp(1.8rem, 5.5vw, 3.4rem); line-height: 1.15; letter-spacing: 0.1em; }
+  h2 { font-size: clamp(1.3rem, 3.5vw, 2.1rem); line-height: 1.25; letter-spacing: 0.12em; }
+  h3 { font-size: 0.85rem; line-height: 1.5; letter-spacing: 0.14em; }
+  .cyan { color: var(--cyan); }
+  .tagline { font-size: 0.78rem; letter-spacing: 0.42em; color: var(--soft); margin-bottom: 1.2rem; }
+  a { color: var(--cyan); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(2,7,13,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ice); min-width: 0; }
+  .brand img { width: 46px; height: auto; }
+  .wordmark { font-size: 0.95rem; letter-spacing: 0.32em; white-space: nowrap; }
+  .nav-cta { color: var(--cyan); font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.9rem 1.5rem; border-radius: 999px; border: 1.5px solid var(--cyan); cursor: pointer; font-family: var(--body); transition: background 0.2s, box-shadow 0.2s; }
+  .btn-solid { background: var(--cyan); color: var(--black); }
+  .btn-solid:hover { box-shadow: 0 0 28px rgba(31, 182, 255, 0.55); }
+  .btn-ghost { color: var(--ice); background: none; }
+  .btn-ghost:hover { background: rgba(31, 182, 255, 0.12); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+  .intro { padding: clamp(3.5rem, 8vw, 6rem) 0 3rem; background: radial-gradient(ellipse 80% 70% at 70% 0%, rgba(31,182,255,0.14), transparent 70%); }
+  .intro .lede { font-size: 1.1rem; margin: 1.4rem 0 0; }
+
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .rules { background: linear-gradient(180deg, var(--black), var(--navy)); }
+  .rule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .rule { border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+  .rule .n { font-family: var(--display); color: var(--cyan); font-size: 0.8rem; }
+  .rule h3 { margin: 0.6rem 0 0.8rem; }
+  .rule p { margin: 0; font-size: 0.95rem; }
+  .map { list-style: none; padding: 0; margin: 1rem 0 0; font-size: 0.9rem; }
+  .map li { padding: 0.35rem 0; border-top: 1px solid var(--line); color: var(--soft); }
+  .map b { color: var(--ice); font-weight: 600; }
+
+  .dict { background: linear-gradient(180deg, var(--navy), var(--deep)); }
+  .dict-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-top: 2rem; }
+  .figure { position: sticky; top: calc(4.5rem + env(safe-area-inset-top, 0px)); }
+  .vest { position: relative; }
+  .vest img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 40px rgba(0,0,0,0.45)); }
+  .vest-labels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--soft); }
+  .pod { position: absolute; width: 7%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .pod::before { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: var(--cyan); opacity: 0; transition: opacity 0.08s; box-shadow: 0 0 18px var(--cyan); }
+  .pod i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--cyan); opacity: 0; box-shadow: 0 0 14px var(--cyan), inset 0 0 10px rgba(31,182,255,0.6); }
+  .pod.on::before { opacity: 0.9; }
+  .pod.on i { animation: ring 0.7s ease-out; }
+  .pod.strong i { border-width: 4px; animation-duration: 0.9s; }
+  .pod.soft::before { opacity: 0.45; }
+  @keyframes ring { 0% { opacity: 1; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.6); } }
+  .readout { min-height: 4.6em; border-left: 2px solid var(--cyan); padding: 0.2rem 0 0.2rem 1rem; color: var(--ice); margin: 1.2rem 0 0; font-size: 0.95rem; }
+  .readout b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--cyan); margin-bottom: 0.2rem; }
+
+  .group h3 { color: var(--cyan); margin: 0 0 0.8rem; }
+  .group + .group { margin-top: 2.5rem; }
+  .group > p { font-size: 0.92rem; }
+  .sigs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .sigs li { border-bottom: 1px solid var(--line); }
+  .sigs button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; width: 100%; padding: 0.95rem 0.75rem; cursor: pointer; border-left: 2px solid transparent; }
+  .sigs button:hover { background: rgba(31,182,255,0.06); }
+  .sigs button[aria-pressed="true"] { border-left-color: var(--cyan); background: rgba(31,182,255,0.09); }
+  .sigs button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .sigs .name { color: var(--ice); font-weight: 600; }
+  .sigs .how { grid-column: 1; font-size: 0.88rem; color: var(--soft); }
+  .sigs .kind { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.65rem; color: var(--soft); white-space: nowrap; }
+  .sigs .kind.act { border-color: rgba(31,182,255,0.6); color: var(--cyan); }
+  .sigs .kind.sos { border-color: #ff6b6b; color: #ff8f8f; }
+
+  .send { background: linear-gradient(180deg, var(--deep), var(--navy)); }
+  .send-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-top: 2rem; }
+  .codes { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .codes th, .codes td { text-align: left; padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .codes th { font-family: var(--display); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); }
+  .codes td:first-child { color: var(--ice); font-weight: 600; white-space: nowrap; }
+  .codes td { color: var(--soft); }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 1.2rem 2.6rem; color: var(--soft); font-size: 0.95rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); display: grid; place-items: center; font-family: var(--display); font-size: 0.72rem; }
+  .steps b { color: var(--ice); font-weight: 600; }
+
+  .why { background: linear-gradient(180deg, var(--navy), var(--black)); text-align: center; }
+  .why h2, .why p { margin-inline: auto; }
+  .why .actions { justify-content: center; margin-top: 2rem; }
+  .note { font-size: 0.85rem; margin-top: 1.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); font-size: 0.85rem; color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (max-width: 860px) {
+    .rule-grid, .dict-grid, .send-grid { grid-template-columns: 1fr; }
+    .figure { top: calc(4rem + env(safe-area-inset-top, 0px)); z-index: 5; background: var(--navy); padding: 0.6rem 0 0.4rem; margin-inline: -1.25rem; padding-inline: 1.25rem; border-bottom: 1px solid var(--line); }
+    .readout { min-height: 5.6em; font-size: 0.88rem; margin-top: 0.6rem; }
+  }
+  @media (max-width: 560px) {
+    .wordmark { font-size: 0.8rem; letter-spacing: 0.24em; }
+    .brand img { width: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pod.on i { animation: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AquaSync home">
+      <img src="/app/logo.png" alt="" width="46" height="31">
+      <span class="wordmark">Aqua<span class="cyan">Sync</span></span>
+    </a>
+    <a class="nav-cta" href="/">Back to AquaSync</a>
+  </div>
+</nav>
+
+<main>
+  <header class="intro">
+    <div class="wrap">
+      <p class="tagline">The AquaSync language</p>
+      <h1>Hand signals, but <span class="cyan">felt</span></h1>
+      <p class="lede">Divers already share a language of hand signals. It works until visibility drops, your buddy looks away, or things get stressful. AquaSync adds a second language you feel through eight points on your body. Your vest uses it to tell you what you need to know, and your buddy can use it to reach you without being seen.</p>
+    </div>
+  </header>
+
+  <section class="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <h2 id="rules-h">Three rules. <span class="cyan">Five minutes</span> to learn.</h2>
+      <div class="rule-grid">
+        <div class="rule">
+          <span class="n">01</span>
+          <h3>Where = what</h3>
+          <p>Each part of your body has one job, so you know what a signal is about before you think about it.</p>
+          <ul class="map">
+            <li><b>Front shoulders:</b> check-ins</li>
+            <li><b>Sides:</b> direction</li>
+            <li><b>Lower torso:</b> depth</li>
+            <li><b>Back shoulders:</b> air</li>
+            <li><b>Every point:</b> stop and look</li>
+          </ul>
+        </div>
+        <div class="rule">
+          <span class="n">02</span>
+          <h3>Repeats = urgency</h3>
+          <p>How a signal repeats tells you how fast to act.</p>
+          <ul class="map">
+            <li><b>Plays once:</b> good to know</li>
+            <li><b>Repeats until you respond:</b> act now</li>
+            <li><b>Strong and nonstop:</b> emergency</li>
+          </ul>
+        </div>
+        <div class="rule">
+          <span class="n">03</span>
+          <h3>Movement = direction</h3>
+          <p>When a pulse travels across your body, follow it.</p>
+          <ul class="map">
+            <li><b>Rising:</b> go up</li>
+            <li><b>Falling:</b> go down</li>
+            <li><b>Along one side:</b> turn that way</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dict" id="signals" aria-labelledby="dict-h">
+    <div class="wrap">
+      <h2 id="dict-h">Every <span class="cyan">signal</span></h2>
+      <p style="margin-top:1rem">Tap a signal to watch where you'd feel it. On Android phones, your phone vibrates along with it.</p>
+      <div class="dict-grid">
+        <div class="figure">
+          <div class="vest" id="vest">
+            <img src="/app/vest.webp" alt="AquaSync vest, front and back, with eight haptic points" width="960" height="578">
+            <span class="pod" data-p="1" style="left:6.67%;top:13.67%"><i></i></span>
+            <span class="pod" data-p="2" style="left:39.58%;top:13.67%"><i></i></span>
+            <span class="pod" data-p="3" style="left:11.98%;top:53.46%"><i></i></span>
+            <span class="pod" data-p="4" style="left:34.58%;top:53.46%"><i></i></span>
+            <span class="pod" data-p="5" style="left:11.98%;top:75.43%"><i></i></span>
+            <span class="pod" data-p="6" style="left:34.58%;top:75.43%"><i></i></span>
+            <span class="pod" data-p="7" style="left:62.6%;top:12.46%"><i></i></span>
+            <span class="pod" data-p="8" style="left:92.29%;top:12.8%"><i></i></span>
+          </div>
+          <div class="vest-labels"><span>Front</span><span>Back</span></div>
+          <p class="readout" id="readout" aria-live="polite"><b>Pick a signal</b>Each one plays on the vest above.</p>
+        </div>
+
+        <div>
+          <div class="group">
+            <h3>From your vest</h3>
+            <p>Your vest's own sensors trigger these, based on the limits you set in the app before the dive.</p>
+            <ul class="sigs" id="vest-sigs"></ul>
+          </div>
+          <div class="group">
+            <h3>Between buddies</h3>
+            <p>Your buddy sends these, and they reach your vest through the water over a built-in acoustic link. Where your buddy's direction is known, you feel it on that side, so you know which way to look.</p>
+            <ul class="sigs" id="buddy-sigs"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="send" aria-labelledby="send-h">
+    <div class="wrap">
+      <h2 id="send-h">Sending a <span class="cyan">signal</span></h2>
+      <p style="margin-top:1rem">You send buddy signals by tapping the controller pod on your chest, even with gloves on. There are no extra buttons or parts to snag.</p>
+      <div class="send-grid">
+        <table class="codes">
+          <thead><tr><th>Tap the pod</th><th>Your buddy feels</th></tr></thead>
+          <tbody>
+            <tr><td>2 taps</td><td>OK? (or "OK" if you're answering)</td></tr>
+            <tr><td>3 taps</td><td>Look at me</td></tr>
+            <tr><td>4 taps</td><td>Let's go up</td></tr>
+            <tr><td>Hold 2 sec</td><td>Come to me</td></tr>
+            <tr><td>Hold 5 sec</td><td>Help, emergency</td></tr>
+            <tr><td>Automatic</td><td>Buddy low on air, sent by the optional tank pod</td></tr>
+          </tbody>
+        </table>
+        <ol class="steps">
+          <li><b>Your buddy taps twice.</b> You feel "OK?" on the side they're on.</li>
+          <li><b>You tap twice back.</b> They feel "All good."</li>
+          <li><b>No answer?</b> Their vest repeats it. If there's still no reply, it escalates to "Look at me," so a missed check-in doesn't go unnoticed.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2>Why it's not a <span class="cyan">watch</span></h2>
+      <p style="margin-top:1.2rem">A dive computer tells you something on your wrist, and you have to look. AquaSync tells you which way, across your whole body, without looking. And a watch can't let two divers reach each other when they can't see each other. This language can.</p>
+      <div class="actions"><a class="btn btn-solid" href="/#waitlist">Join the waitlist</a><a class="btn btn-ghost" href="/">Back to AquaSync</a></div>
+      <p class="note" style="margin-inline:auto">This language is a working draft. Depth guidance, air alerts, the tank pod and buddy signals are planned features, and the final patterns will be shaped by testing with real divers.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 AquaSync&trade;. Patent pending.</span>
+    <span>Feel the unseen.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Points: 1 R shoulder, 2 L shoulder, 3 R ribs, 4 L ribs, 5 R lower, 6 L lower, 7 back L shoulder, 8 back R shoulder
+  // Step: [points, onMs, offMs, style]  style: "" | "soft" | "strong"
+  var ALL = [1,2,3,4,5,6,7,8];
+  var LEFT = [2,4,6], RIGHT = [1,3,5];
+  function rep(steps, n) { var o = []; for (var i = 0; i < n; i++) o = o.concat(steps); return o; }
+  var VEST = [
+    { id: 'ok', name: 'All good', how: 'Two light taps on both front shoulders.', kind: 'Info', k: '',
+      steps: [[[1,2],140,160,'soft'],[[1,2],140,600,'soft']] },
+    { id: 'left', name: 'Turn left', how: 'A pulse traveling down your left side.', kind: 'Direction', k: '',
+      steps: rep([[[2],200,60],[[4],200,60],[[6],200,500]], 2) },
+    { id: 'right', name: 'Turn right', how: 'A pulse traveling down your right side.', kind: 'Direction', k: '',
+      steps: rep([[[1],200,60],[[3],200,60],[[5],200,500]], 2) },
+    { id: 'up', name: 'Go up', how: 'Pulses rising from your waist to your shoulders, at a safe ascent pace.', kind: 'Direction', k: '',
+      steps: rep([[[5,6],260,180],[[3,4],260,180],[[1,2],260,700]], 2) },
+    { id: 'down', name: 'Go down', how: 'Pulses falling from your shoulders to your waist.', kind: 'Direction', k: '',
+      steps: rep([[[1,2],260,180],[[3,4],260,180],[[5,6],260,700]], 2) },
+    { id: 'slow', name: 'Slow your ascent', how: 'Fast, short taps on your lower torso, repeating until your speed is safe.', kind: 'Act now', k: 'act',
+      steps: rep([[[5,6],90,90],[[5,6],90,90],[[5,6],90,420]], 3) },
+    { id: 'depth', name: 'Depth limit reached', how: 'Three long, firm pulses on your lower torso.', kind: 'Act now', k: 'act',
+      steps: [[[5,6],550,250,'strong'],[[5,6],550,250,'strong'],[[5,6],550,600,'strong']] },
+    { id: 'stop', name: 'Safety stop', how: 'One soft pulse on both shoulders every 30 seconds. "All good" plays when the stop is done.', kind: 'Info', k: '',
+      steps: [[[1,2],400,900,'soft'],[[1,2],400,900,'soft'],[[1,2],140,160,'soft'],[[1,2],140,500,'soft']] },
+    { id: 'air', name: 'Low air', how: 'Slow, deep pulses on the back of both shoulders, repeating.', kind: 'Act now', k: 'act',
+      steps: rep([[[7,8],700,500,'strong']], 3) },
+    { id: 'reserve', name: 'Reserve air: surface now', how: 'Strong pulses on your back shoulders, then a rising sweep, nonstop.', kind: 'Emergency', k: 'sos',
+      steps: rep([[[7,8],400,150,'strong'],[[5,6],200,80],[[3,4],200,80],[[1,2],200,400]], 2) },
+    { id: 'look', name: 'Stop and look', how: 'Every point, longer and stronger, repeating.', kind: 'Act now', k: 'act',
+      steps: rep([[ALL,600,400,'strong']], 3) }
+  ];
+  var BUDDY = [
+    { id: 'b-ok', name: 'OK?', how: 'Two taps, played twice, on the side your buddy is on. Tap twice to answer.', kind: 'Check-in', k: '',
+      steps: [[[2,4],140,160],[[2,4],140,600],[[2,4],140,160],[[2,4],140,600]] },
+    { id: 'b-look', name: 'Look at me', how: 'Three quick taps on the side your buddy is on.', kind: 'Act now', k: 'act',
+      steps: rep([[[2,4,6],120,120],[[2,4,6],120,120],[[2,4,6],120,700]], 2) },
+    { id: 'b-come', name: 'Come to me', how: 'A slow sweep toward your buddy\'s side, repeating.', kind: 'Act now', k: 'act',
+      steps: rep([[[1,3,5],260,120],[[2,4,6],420,650]], 2) },
+    { id: 'b-up', name: 'Let\'s go up', how: 'A rising sweep, played twice.', kind: 'Direction', k: '',
+      steps: rep([[[5,6],220,140],[[3,4],220,140],[[1,2],220,600]], 2) },
+    { id: 'b-air', name: 'Buddy low on air', how: 'Slow, deep pulses on your back shoulders, then a tap on your buddy\'s side.', kind: 'Act now', k: 'act',
+      steps: rep([[[7,8],600,250,'strong'],[[2,4],200,700]], 2) },
+    { id: 'b-sos', name: 'Help, emergency', how: 'Every point, strong and nonstop, until you respond. Strongest on your buddy\'s side.', kind: 'Emergency', k: 'sos',
+      steps: rep([[ALL,300,120,'strong'],[[2,4,6],300,180,'strong']], 3) }
+  ];
+
+  var pods = {}; document.querySelectorAll('.pod').forEach(function (el) { pods[el.dataset.p] = el; });
+  var out = document.getElementById('readout');
+  var timers = [], current = null;
+  function clear() { timers.forEach(clearTimeout); timers = []; Object.keys(pods).forEach(function (k) { pods[k].className = 'pod'; }); if (navigator.vibrate) { try { navigator.vibrate(0); } catch (e) {} } }
+  function fire(pts, style, on) {
+    pts.forEach(function (p) { var el = pods[p]; el.className = 'pod'; void el.offsetWidth; el.className = 'pod on' + (style ? ' ' + style : ''); });
+    timers.push(setTimeout(function () { pts.forEach(function (p) { pods[p].className = 'pod'; }); }, on));
+  }
+  function play(sig, btn) {
+    clear();
+    document.querySelectorAll('.sigs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    out.innerHTML = '<b>' + sig.name + '</b>' + sig.how;
+    var t = 0, vib = [];
+    sig.steps.forEach(function (s) {
+      (function (s, at) { timers.push(setTimeout(function () { fire(s[0], s[3] || '', s[1]); }, at)); })(s, t);
+      vib.push(s[1], s[2]); t += s[1] + s[2];
+    });
+    if (navigator.vibrate) { try { navigator.vibrate(vib); } catch (e) {} }
+    current = sig;
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      var f = document.querySelector('.figure'); var r = f.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  function build(list, ul) {
+    list.forEach(function (sig) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="name"></span><span class="kind ' + sig.k + '"></span><span class="how"></span>';
+      b.querySelector('.name').textContent = sig.name;
+      b.querySelector('.kind').textContent = sig.kind;
+      b.querySelector('.how').textContent = sig.how;
+      b.addEventListener('click', function () { play(sig, b); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  build(VEST, document.getElementById('vest-sigs'));
+  build(BUDDY, document.getElementById('buddy-sigs'));
+})();
+</script>
+</body>
+</html>
