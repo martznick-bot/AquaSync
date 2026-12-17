@@ -72,6 +72,11 @@
   .pod.on i { animation: ring 0.7s ease-out; }
   .pod.strong i { border-width: 4px; animation-duration: 0.9s; }
   .pod.soft::before { opacity: 0.45; }
+
+  .podmark { position: absolute; left: 23.3%; top: 86%; width: 15%; aspect-ratio: 1.6; transform: translate(-50%, -50%); border: 2px dashed #ffd166; border-radius: 10px; pointer-events: none; }
+  .podmark span { position: absolute; left: 100%; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd166; background: rgba(2,7,13,0.8); padding: 0.1rem 0.45rem; border-radius: 999px; }
+  .podmark.tap { animation: podtap 0.5s ease-out; }
+  @keyframes podtap { 0% { box-shadow: 0 0 0 0 rgba(255,209,102,0.8); } 100% { box-shadow: 0 0 0 14px rgba(255,209,102,0); } }
   @keyframes ring { 0% { opacity: 1; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.6); } }
   .readout { min-height: 4.6em; border-left: 2px solid var(--cyan); padding: 0.2rem 0 0.2rem 1rem; color: var(--ice); margin: 1.2rem 0 0; font-size: 0.95rem; }
   .readout b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--cyan); margin-bottom: 0.2rem; }
@@ -248,6 +253,7 @@
             <span class="pod" data-p="6" style="left:34.58%;top:75.43%"><i></i></span>
             <span class="pod" data-p="7" style="left:62.6%;top:12.46%"><i></i></span>
             <span class="pod" data-p="8" style="left:92.29%;top:12.8%"><i></i></span>
+            <span class="podmark" id="podmark"><span>Tap pod</span></span>
           </div>
           <div class="vest-labels"><span>Front</span><span>Back</span></div>
           <p class="readout" id="readout" aria-live="polite"><b>Pick a signal</b>Each one plays on the vest above.</p>
@@ -272,7 +278,7 @@
   <section class="send" aria-labelledby="send-h">
     <div class="wrap">
       <h2 id="send-h">Sending a <span class="cyan">signal</span></h2>
-      <p style="margin-top:1rem">You send buddy signals by tapping the controller pod on the front of your vest, even with gloves on. There are no extra buttons or parts to snag.</p>
+      <p style="margin-top:1rem">You send buddy signals, including an emergency call, by tapping the main AquaSync pod at the front of your waist, marked in yellow on the vest diagram. It works with gloves on, and there are no extra buttons or parts to snag. The pod&rsquo;s exact placement will be tested with divers so it stays easy to reach with a BCD on.</p>
       <div class="send-grid">
         <table class="codes">
           <thead><tr><th>Tap the pod</th><th>Your buddy feels</th></tr></thead>
@@ -369,6 +375,7 @@
     clear();
     document.querySelectorAll('.sigs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
     out.innerHTML = '<b>' + sig.name + '</b>' + sig.how;
+    var pm = document.getElementById('podmark'); pm.classList.remove('tap'); if (sig.id.indexOf('b-') === 0) { void pm.offsetWidth; pm.classList.add('tap'); }
     var t = 0, vib = [];
     sig.steps.forEach(function (s) {
       (function (s, at) { timers.push(setTimeout(function () { fire(s[0], s[3] || '', s[1]); }, at)); })(s, t);
