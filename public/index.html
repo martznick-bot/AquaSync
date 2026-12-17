@@ -364,7 +364,24 @@
   .gaming .losses h3 .cyan { display: block; font-size: 0.7rem; letter-spacing: 0.24em; margin-top: 0.3rem; }
   .gaming .carry { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .gaming .carry li { border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.82rem; color: var(--soft); }
-  </style>
+    .dark { background: linear-gradient(180deg, var(--black), #010409 60%, var(--black)); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.5rem 0; }
+  .stat { border-top: 2px solid var(--cyan); padding-top: 1rem; }
+  .stat .big { font-family: var(--display); font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--ice); line-height: 1.1; }
+  .stat p { margin: 0.6rem 0 0; font-size: 0.92rem; }
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 2.5rem; list-style: none; padding: 0; }
+  .chain li { border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9rem; color: var(--ice); }
+  .chain li.arrow { border: 0; padding: 0; color: var(--cyan); }
+  .chain li.end { border-color: #ff6b6b; color: #ff8f8f; }
+  .helps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+  .help { border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.5rem; }
+  .help h3 { color: var(--cyan); margin-bottom: 0.6rem; }
+  .help p { margin: 0; font-size: 0.95rem; }
+  .src { font-size: 0.78rem; margin-top: 1.5rem; color: rgba(232,245,255,0.5); }
+  .src a { color: rgba(232,245,255,0.6); }
+  @media (max-width: 860px) { .stats, .helps { grid-template-columns: 1fr; } }
+
+</style>
 </head>
 <body>
 
@@ -427,6 +444,35 @@
         </ul>
         <p class="gives">AquaSync gives some of that awareness back, through the one sense the water leaves alone: touch.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="dark" id="why-caves" aria-labelledby="dark-h">
+    <div class="wrap">
+      <p class="tagline">Why this matters</p>
+      <h2 id="dark-h">Lost in the <span class="cyan">dark</span></h2>
+      <p style="margin-top:1.2rem">Florida's springs hold some of the most beautiful underwater caves on Earth, and some of the deadliest. Most cave diving deaths in the United States happen here, often in caves a short drive from where AquaSync is being built.</p>
+      <div class="stats">
+        <div class="stat"><div class="big">368</div><p>American cave diving deaths recorded between 1969 and 2007.</p></div>
+        <div class="stat"><div class="big">10+</div><p>Divers lost at Eagle's Nest alone since 1981, about an hour north of Tampa. Experienced divers among them.</p></div>
+        <div class="stat"><div class="big">1</div><p>Story behind most of them. Divers don't usually die from the cave. They die from losing the way out.</p></div>
+      </div>
+      <h3 style="margin-bottom:1rem">How it usually happens</h3>
+      <ul class="chain" aria-label="Common chain of events in cave diving deaths">
+        <li>Silt stirred up</li><li class="arrow" aria-hidden="true">&rarr;</li>
+        <li>Zero visibility</li><li class="arrow" aria-hidden="true">&rarr;</li>
+        <li>Lost the line or the exit</li><li class="arrow" aria-hidden="true">&rarr;</li>
+        <li>Out of air</li><li class="arrow" aria-hidden="true">&rarr;</li>
+        <li class="end">Drowning</li>
+      </ul>
+      <p>In a silt-out, a diver can't read a gauge, can't see a buddy's hand signals, and can't tell which way is out. Sight is gone. Touch is not. That's the gap AquaSync is built for.</p>
+      <div class="helps">
+        <div class="help"><h3>Air you can feel</h3><p>Set your turn pressure before the dive. When you hit it, your back shoulders tell you it's time to head out, even when you can't see your gauge.</p></div>
+        <div class="help"><h3>A buddy you can reach</h3><p>When divers can't see each other, "Look at me" and "Help" still get through, on the side your buddy is on.</p></div>
+        <div class="help"><h3>The way back</h3><p>Our goal is a vest that remembers the way you came in and guides you back out with direction cues. This is in development and is not proven yet.</p></div>
+      </div>
+      <p class="note">AquaSync is not a replacement for cave training, a continuous guideline or the rule of thirds. Those rules exist because people died learning them. AquaSync is being built to add one more sense when the others are gone.</p>
+      <p class="src">Sources: Buzzacott et al., <a href="https://scholarworks.bgsu.edu/ijare/vol3/iss2/7/">American Cave Diving Fatalities 1969&ndash;2007</a>; Potts et al., <a href="https://pubmed.ncbi.nlm.nih.gov/27723015/">Thirty years of American cave diving fatalities</a> (DAN); <a href="https://www.nationalgeographic.com/adventure/article/two-divers-die-in-eagles-nest-cave">National Geographic</a> on Eagle's Nest.</p>
     </div>
   </section>
 
