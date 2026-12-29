@@ -1,1 +1,38 @@
-{"redirects": [{"source": "/", "destination": "/index.html", "permanent": false}], "rewrites": [{"source": "/app", "destination": "/app/index.html"}, {"source": "/app/", "destination": "/app/index.html"}, {"source": "/language", "destination": "/language.html"}, {"source": "/privacy", "destination": "/privacy.html"}]}
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/index.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/app",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/language",
+      "destination": "/language.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
